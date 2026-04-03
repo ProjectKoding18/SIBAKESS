@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Absensi Vihara | SIBAKES</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="sidebar">
+      <h2>SIBAKES</h2>
+      <div class="sub">Portal Pembinaan</div>
+
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="pembinaan.html">📊 Portal Pembinaan</a></li>
+        <li><a href="masjid.html">🕌 Masjid</a></li>
+        <li><a href="gereja.html">⛪ Gereja</a></li>
+        <li class="active"><a href="vihara.html">🛕 Vihara</a></li>
+        <li><a href="pramuka.html">⚜️ Pramuka</a></li>
+      </ul>
+  </div>
+
+  <!-- Konten -->
+  <div class="content">
+    <div class="portal-header">
+      <h1>Absensi Kehadiran WBP – Vihara</h1>
+      <p>Monitoring kehadiran kegiatan Vihara hari ini</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Kehadiran Hari Ini: <b>0</b></h3>
+    </div>
+
+    <div class="card">
+      <h3>Input Kehadiran Vihara</h3>
+      <form class="form-grid" id="formVihara">
+        <div>
+          <label>Nama WBP</label>
+          <input type="text" id="nama" placeholder="Masukkan nama" required />
+        </div>
+
+        <div>
+          <label>No. Registrasi</label>
+          <input type="text" id="registrasi" placeholder="Nomor registrasi" required />
+        </div>
+
+        <div>
+          <label>Tanggal</label>
+          <input type="date" id="tanggal" required />
+        </div>
+
+        <div>
+          <label>Status Kehadiran</label>
+          <select id="status">
+            <option>Hadir</option>
+            <option>Tidak Hadir</option>
+          </select>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <button type="submit">Simpan Absensi</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Daftar Kehadiran Vihara</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Registrasi</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="dataVihara">
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API = "http://localhost:3000";
+
+// ambil data
+function loadData() {
+  fetch(API + "/data")
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById("dataVihara");
+      tbody.innerHTML = "";
+
+      // FILTER KHUSUS VIHARA 🔥
+      data
+        .filter(d => d.kegiatan === "Vihara")
+        .forEach(d => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${d.nama}</td>
+              <td>${d.registrasi || "-"}</td>
+              <td>${d.tanggal || "-"}</td>
+              <td>${d.status || "-"}</td>
+            </tr>
+          `;
+        });
+    });
+}
+
+// simpan data
+document.getElementById("formVihara").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value;
+  const registrasi = document.getElementById("registrasi").value;
+  const tanggal = document.getElementById("tanggal").value;
+  const status = document.getElementById("status").value;
+
+  fetch(API + "/tambah", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      nama,
+      kegiatan: "Vihara", // 🔥 pembeda data
+      registrasi,
+      tanggal,
+      status
+    })
+  })
+  .then(() => {
+    loadData();
+  });
+});
+
+loadData();
+</script>
+
+</body>
+</html>

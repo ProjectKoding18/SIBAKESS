@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal Pembinaan | SIBAKES</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h2>SIBAKES</h2>
+      <p class="sub">Portal Pembinaan</p>
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li class="active"><a href="pembinaan.html">📊 Portal Pembinaan</a></li>
+        <li><a href="masjid.html">🕌 Masjid</a></li>
+        <li><a href="gereja.html">⛪ Gereja</a></li>
+        <li><a href="vihara.html">🛕 Vihara</a></li>
+        <li><a href="pramuka.html">⚜️ Pramuka</a></li>
+      </ul>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content">
+      <h1>Portal Pembinaan</h1>
+      <p class="subtitle">Monitoring kegiatan pembinaan WBP hari ini</p>
+
+      <!-- RINGKASAN -->
+      <div class="summary">
+        <div class="summary-card" id="sumMasjid">Masjid: 0</div>
+        <div class="summary-card" id="sumGereja">Gereja: 0</div>
+        <div class="summary-card" id="sumVihara">Vihara: 0</div>
+        <div class="summary-card" id="sumPramuka">Pramuka: 0</div>
+      </div>
+
+      <div class="summary">
+        <div class="summary-card highlight" id="totalPembinaan">
+          Total Pembinaan Hari Ini: 0
+        </div>
+      </div>
+
+      <!-- RINGKASAN PER KEGIATAN -->
+<div class="activity-grid">
+
+  <div class="activity-card">
+    <h4>Masjid</h4>
+    <p class="count" id="countMasjid">0 Orang</p>
+    <small>Kehadiran hari ini</small>
+    <button onclick="location.href='masjid.html'">Kelola Data</button>
+  </div>
+
+  <div class="activity-card">
+    <h4>Gereja</h4>
+    <p class="count" id="countGereja">0 Orang</p>
+    <small>Kehadiran hari ini</small>
+    <button onclick="location.href='gereja.html'">Kelola Data</button>
+  </div>
+
+  <div class="activity-card">
+    <h4>Vihara</h4>
+    <p class="count" id="countVihara">0 Orang</p>
+    <small>Kehadiran hari ini</small>
+    <button onclick="location.href='vihara.html'">Kelola Data</button>
+  </div>
+
+  <div class="activity-card">
+    <h4>Pramuka</h4>
+    <p class="count" id="countPramuka">0 Orang</p>
+    <small>Kehadiran hari ini</small>
+    <button onclick="location.href='pramuka.html'">Kelola Data</button>
+  </div>
+
+</div>
+
+      <!-- GRAFIK -->
+      <div class="chart-card">
+        <h3>Grafik Kehadiran Pembinaan Hari Ini</h3>
+        <canvas id="chartPembinaan"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="pembinaan.js"></script>
+</body>
+</html>

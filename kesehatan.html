@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Kesehatan WBP | SIBAKES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="kesehatan-container">
+    <h1>Form Data Kesehatan WBP</h1>
+
+    <form id="formKesehatan">
+      <label>Nama WBP</label>
+      <input type="text" id="nama" required>
+
+      <label>No Registrasi</label>
+      <input type="text" id="registrasi" required>
+
+      <label>Keluhan</label>
+      <input type="text" id="keluhan">
+
+      <label>Diagnosis</label>
+      <input type="text" id="diagnosis">
+
+      <label>Tindakan</label>
+      <input type="text" id="tindakan">
+
+      <label>Tanggal Pemeriksaan</label>
+      <input type="date" id="tanggal" required>
+
+      <label>Foto WBP</label>
+      <input type="file" id="foto" accept="image/*" required>
+
+      <button type="submit" class="btn masuk">Simpan Data</button>
+    </form>
+
+    <h2>Riwayat Pemeriksaan</h2>
+
+    <input 
+      type="text" 
+      id="search" 
+      placeholder="Cari Nama / No Registrasi WBP..." 
+      style="width:100%; padding:10px; margin:20px 0;"
+    >
+
+    <table>
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nama</th>
+          <th>Registrasi</th>
+          <th>Keluhan</th>
+          <th>Diagnosis</th>
+          <th>Tindakan</th>
+          <th>Tanggal</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelData"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+  
+  <!-- MODAL DETAIL -->
+<div id="modalDetail" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="tutupModal()">&times;</span>
+    <h2>Detail Data Kesehatan WBP</h2>
+    <div id="detailKonten"></div>
+  </div>
+</div>
+
+</body>
+</html>

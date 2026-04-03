@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Absensi Masjid | SIBAKES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+    
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h2>SIBAKES</h2>
+      <div class="sub">Portal Pembinaan</div>
+
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li ><a href="pembinaan.html">📊 Portal Pembinaan</a></li>
+        <li class="active"><a href="masjid.html">🕌 Masjid</a></li>
+        <li><a href="gereja.html">⛪ Gereja</a></li>
+        <li><a href="vihara.html">🛕 Vihara</a></li>
+        <li><a href="pramuka.html">⚜️ Pramuka</a></li>
+      </ul>
+    </div>
+
+     <!-- KONTEN KANAN -->
+    <div class="content">
+      <div class="masjid-page">
+        
+        <div class="masjid-container">
+  <div class="masjid-page">
+    <div class="masjid-container">
+
+      <a href="dashboard.html" class="btn-back">← Kembali ke Dashboard</a>
+
+      <h2>Absensi Kehadiran WBP - Masjid</h2>
+      <p id="totalMasjid" class="total-info">Total kehadiran hari ini: 0</p>
+
+      <input type="text" id="searchMasjid" class="search" placeholder="Cari nama / registrasi...">
+
+      <div class="form-card">
+        <form id="formMasjid">
+          <label>Nama WBP</label>
+          <input type="text" id="nama" required>
+
+          <label>No. Registrasi</label>
+          <input type="text" id="registrasi" required>
+
+          <label>Jenis Ibadah</label>
+          <select id="ibadah" required>
+            <option value="">Pilih Ibadah</option>
+            <option>Subuh</option>
+            <option>Dzuhur</option>
+            <option>Ashar</option>
+            <option>Maghrib</option>
+            <option>Isya</option>
+            <option>Sholat Jumat</option>
+            <option>Sholat Dhuha</option>
+            <option>Pengajian</option>
+          </select>
+
+          <label>Tanggal</label>
+          <input type="date" id="tanggal" required>
+
+          <button type="submit" class="btn-primary">Simpan Absensi</button>
+        </form>
+      </div>
+
+<div class="filter-box">
+  <select id="filterIbadah">
+    <option value="">Semua Ibadah</option>
+    <option>Subuh</option>
+    <option>Dzuhur</option>
+    <option>Ashar</option>
+    <option>Maghrib</option>
+    <option>Isya</option>
+    <option>Sholat Jumat</option>
+    <option>Sholat Dhuha</option>
+    <option>Pengajian</option>
+  </select>
+
+  <input type="date" id="filterTanggal">
+
+  <button onclick="filterMasjid()" class="btn-primary">Filter</button>
+  <button onclick="resetFilterMasjid()" class="btn-reset">Reset</button>
+</div>
+
+<!-- TABEL -->
+      <table class="table-data">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Registrasi</th>
+            <th>Ibadah</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelMasjid"></tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <script src="masjid.js"></script>
+</body>
+</html>

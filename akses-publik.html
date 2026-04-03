@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<title>Akses Publik SIBAKES</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:10px;
+width:330px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.box h2{
+margin-bottom:20px;
+color:#003366;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#003366;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0055aa;
+}
+
+.keterangan{
+font-size:13px;
+color:gray;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Akses Publik</h2>
+
+<input type="text" id="nik" placeholder="Masukkan NO KK">
+<input type="password" id="kode" placeholder="Kode Akses WBP">
+
+<button onclick="loginPublik()">Masuk</button>
+
+<p class="keterangan">
+Portal ini digunakan oleh keluarga WBP untuk melihat informasi kesehatan WBP.
+</p>
+
+</div>
+
+<script>
+
+function loginPublik(){
+
+let nik = document.getElementById("nik").value
+let kode = document.getElementById("kode").value
+
+let dataKesehatan = JSON.parse(localStorage.getItem("dataKesehatan")) || []
+
+let wbp = dataKesehatan.find(item => item.registrasi === kode)
+
+if(wbp){
+
+localStorage.setItem("wbpPublik", JSON.stringify(wbp))
+
+window.location.href = "publik.html"
+
+}else{
+
+alert("Data WBP tidak ditemukan")
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Petugas | SIBAKES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<h4 id="namaPetugas"></h4>
+<button onclick="logout()">Logout</button>
+<body>
+
+  <div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-left">
+        <img src="img/logo-lapasus.png" class="logo" alt="logo-lapasus">
+        <div>
+          <h1>Dashboard Petugas</h1>
+          <p>Sistem Bina Kesehatan (SIBAKES)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <div class="menu">
+      <div class="card">📁 Data WBP</div>
+      <div class="card" onclick="location.href='kesehatan.html'">🩺 Kesehatan</div>
+      <div class="card" onclick="location.href='pembinaan.html'">🕌 Pembinaan</div>
+      <div class="card">📄 Laporan</div>
+    </div>
+
+    <!-- INFO TERBARU -->
+    <div class="info-section">
+      <h2>Info Terbaru</h2>
+      <p class="info-subtitle">Pengumuman dan pembaruan terbaru</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <img src="img/logo-lapasus.png">
+          <h4>Jadwal Pembinaan Keagamaan Minggu Ini</h4>
+          <small>05 Februari 2026</small>
+        </div>
+
+        <div class="info-card">
+          <img src="img/logo-lapasus.png">
+          <h4>Pembaruan Sistem SIBAKES Versi 1.1</h4>
+          <small>04 Februari 2026</small>
+        </div>
+
+        <div class="info-card">
+          <img src="img/logo-lapasus.png">
+          <h4>Rekap Kehadiran Pembinaan Januari</h4>
+          <small>01 Februari 2026</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

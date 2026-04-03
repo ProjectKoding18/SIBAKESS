@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Absensi Pramuka | SIBAKES</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="sidebar">
+      <h2>SIBAKES</h2>
+      <div class="sub">Portal Pembinaan</div>
+
+      <ul>
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li ><a href="pembinaan.html">📊 Portal Pembinaan</a></li>
+        <li ><a href="masjid.html">🕌 Masjid</a></li>
+        <li><a href="gereja.html">⛪ Gereja</a></li>
+        <li><a href="vihara.html">🛕 Vihara</a></li>
+        <li class="active"><a href="pramuka.html">⚜️ Pramuka</a></li>
+  </div>
+
+  <!-- Konten -->
+  <div class="content">
+    <div class="portal-header">
+      <h1>Absensi Kehadiran WBP – Pramuka</h1>
+      <p>Monitoring kehadiran kegiatan Pramuka hari ini</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Kehadiran Hari Ini: <b>0</b></h3>
+    </div>
+
+    <div class="card">
+      <h3>Input Kehadiran Pramuka</h3>
+      <form class="form-grid">
+        <div>
+          <label>Nama WBP</label>
+          <input type="text" placeholder="Masukkan nama" />
+        </div>
+
+        <div>
+          <label>No. Registrasi</label>
+          <input type="text" placeholder="Nomor registrasi" />
+        </div>
+
+        <div>
+          <label>Tanggal</label>
+          <input type="date" />
+        </div>
+
+        <div>
+          <label>Status Kehadiran</label>
+          <select>
+            <option>Hadir</option>
+            <option>Tidak Hadir</option>
+          </select>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <button type="submit">Simpan Absensi</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Daftar Kehadiran Pramuka</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Registrasi</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contoh Nama</td>
+            <td>B3-123</td>
+            <td>10-02-2026</td>
+            <td>Hadir</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

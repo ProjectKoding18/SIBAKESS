@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<title>Data Kesehatan WBP</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:500px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+img{
+width:120px;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+h2{
+color:#003366;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Informasi Kesehatan WBP</h2>
+
+<div id="data"></div>
+
+</div>
+
+<script>
+
+let wbp = JSON.parse(localStorage.getItem("wbpPublik"))
+
+if(wbp){
+
+document.getElementById("data").innerHTML = `
+
+${wbp.foto ? `<img src="${wbp.foto}">` : ""}
+
+<p><b>Nama:</b> ${wbp.nama}</p>
+<p><b>No Registrasi:</b> ${wbp.registrasi}</p>
+<p><b>Keluhan:</b> ${wbp.keluhan}</p>
+<p><b>Diagnosis:</b> ${wbp.diagnosis}</p>
+<p><b>Tindakan:</b> ${wbp.tindakan}</p>
+<p><b>Tanggal:</b> ${wbp.tanggal}</p>
+
+`
+
+}else{
+
+document.getElementById("data").innerHTML = "Data tidak ditemukan"
+
+}
+
+</script>
+
+</body>
+</html>
